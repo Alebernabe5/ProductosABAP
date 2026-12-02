@@ -1,0 +1,98 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: { typeName: 'Material',
+                  typeNamePlural: 'Materiales deportivos',
+                  imageUrl: 'Imagen' ,
+                  title:       { value: 'Nombre' },
+                  description: { value: 'Categoria' } }
+@UI.presentationVariant: [{ sortOrder: [{ by: 'Categoria', direction: #ASC },
+                                        { by: 'Precio',    direction: #ASC }],
+                            visualizations: [{ type: #AS_LINEITEM }] }]
+annotate entity ZI_ABG_MATERIAL with
+{
+  //      UI bloques
+  @UI.facet: [
+         { id: 'General', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+           targetQualifier: 'General', label: 'Datos generales', position: 10 },
+         { id: 'Stock',   purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+           targetQualifier: 'Stock',   label: 'Precio y stock',  position: 20 },
+           { id: 'Ventas',   purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+           targetElement: '_Ventas',   label: 'Ventas',  position: 30 }
+       ]
+
+ 
+  @EndUserText.label: 'Id Material'
+  @UI.lineItem:       [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 10 }]
+  MaterialId;
+
+  @EndUserText.label: 'Nombre'
+  @UI.lineItem:       [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 20 }]
+  Nombre;
+
+  @EndUserText.label: 'Categoría'
+  @UI.lineItem:       [{ position: 30 }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_ABG_CATEGORIA_VH', element: 'Categoria' },
+                                     label: 'Ayuda de búsqueda categorías' }]
+  Categoria;
+  
+    @EndUserText.label: 'Descripción categoría'
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 35 }]
+  CategoriaDescripcion;
+
+  @EndUserText.label: 'Umbral de stock'
+  @UI.lineItem:       [{ position: 75 }]
+  @UI.fieldGroup:     [{ qualifier: 'Stock', position: 25 }]
+  UmbralStock;
+
+  @EndUserText.label: 'Marca'
+  @UI.lineItem:       [{ position: 40 }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 40 }]
+   @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_ABG_MARCA_VH', element: 'Marca' },
+                                     label: 'Ayuda de búsqueda marcas' }]
+  Marca;
+
+  @EndUserText.label: 'Talla'
+  @UI.lineItem:       [{ position: 50 }]
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 50 }]
+  Talla;
+
+  @EndUserText.label: 'Precio'
+  @UI.lineItem:       [{ position: 60 }]
+  @UI.fieldGroup:     [{ qualifier: 'Stock', position: 10 }]
+  Precio;
+
+  @EndUserText.label: 'Moneda'
+  Moneda;
+
+  @EndUserText.label: 'Stock'
+  @UI.lineItem:       [{ position: 70, criticality: 'StockCriticality' }]
+  @UI.selectionField: [{ position: 40 }]
+  @UI.fieldGroup:     [{ qualifier: 'Stock', position: 20, criticality: 'StockCriticality' }]
+  Stock;
+  
+   @EndUserText.label: 'Fecha de alta'
+  @UI.lineItem:       [{ position: 80 }]
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup:     [{ qualifier: 'Stock', position: 30 }]
+  FechaAlta;
+
+  @EndUserText.label: 'Foto del producto'
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 70 }]
+  Imagen;
+                                                                
+  @UI.hidden: true                                                        
+  ImagenMime;  
+                                                             
+  @UI.hidden: true                                                       
+  ImagenNombre; 
+  
+
+  @UI.hidden: true
+  StockCriticality;
+
+}

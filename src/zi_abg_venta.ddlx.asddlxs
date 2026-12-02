@@ -1,0 +1,69 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: { typeName: 'Venta',
+                  typeNamePlural: 'Ventas',
+                  title:       { value: 'ventaId' },
+                  description: { value: 'nombreCliente' } }
+@UI.presentationVariant: [{ sortOrder: [{ by: 'fechaVenta', direction: #DESC }],
+                            visualizations: [{ type: #AS_LINEITEM }] }]
+
+annotate entity ZI_ABG_VENTA with
+{
+
+  @UI.facet: [
+      { id: 'Venta',    purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'Venta',    label: 'Datos de la venta', position: 10 },
+      { id: 'Material', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'Material', label: 'Material',          position: 20 },
+      { id: 'Cliente',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'Cliente',  label: 'Cliente',           position: 30 }
+    ]
+
+  //    Ocultar materialId
+  @UI.hidden: true
+  materialId;
+
+  @EndUserText.label: 'Nº venta'
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'Venta', position: 10 }]
+  ventaId;
+
+  @EndUserText.label: 'Fecha'
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'Venta', position: 20 }]
+  fechaVenta;
+
+  @UI.hidden: true
+  clienteId;
+
+  @EndUserText.label: 'Cliente'
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'Cliente', position: 10 }]
+  nombreCliente;
+
+  @EndUserText.label: 'Ciudad'
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'Cliente', position: 20 }]
+  ciudadCliente;
+
+  @EndUserText.label: 'Email'
+  @UI.fieldGroup: [{ qualifier: 'Cliente', position: 30 }]
+  emailCliente;
+
+  @EndUserText.label: 'Nivel'
+  @UI.fieldGroup: [{ qualifier: 'Cliente', position: 40 }]
+  nivelCliente;
+
+  @EndUserText.label: 'Material'
+  @UI.fieldGroup: [{ qualifier: 'Material', position: 10 }]
+  nombreMaterial;
+
+  @EndUserText.label: 'Cantidad'
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'Venta', position: 30 }]
+  cantidad;
+
+  @EndUserText.label: 'Importe'
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'Venta', position: 40 }]
+  importe;
+}

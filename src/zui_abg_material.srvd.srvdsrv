@@ -1,0 +1,5 @@
+@EndUserText.label: 'Servicio materiales deportivos'
+define service ZUI_ABG_MATERIAL {
+  expose ZI_ABG_MATERIAL as Material;
+  expose ZI_ABG_VENTA    as Venta;
+}

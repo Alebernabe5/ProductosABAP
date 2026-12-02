@@ -1,0 +1,5 @@
+CLASS zbp_i_abg_material DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_abg_material.
+ENDCLASS.
+
+CLASS zbp_i_abg_material IMPLEMENTATION.
+ENDCLASS.

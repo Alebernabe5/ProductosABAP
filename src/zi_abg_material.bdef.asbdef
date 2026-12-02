@@ -1,0 +1,52 @@
+managed implementation in class zbp_i_abg_material unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_ABG_MATERIAL alias Material
+persistent table zabg_materiald
+draft table zabg_materiald_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( mandatory : create, readonly : update) MaterialId;
+  field ( readonly ) StockCriticality, CategoriaDescripcion, UmbralStock, CreatedBy, CreatedAt,  LocalLastChangedBy, LocalLastChangedAt;
+  field ( mandatory) Nombre, Categoria, Precio, Moneda;
+
+  validation validarPrecio on save { create; field Precio; }
+  validation validarStock on save { create; field Stock; }
+  determination setFechaAlta on modify { create; }
+  determination setMoneda on modify { create; }
+
+  draft action Edit;
+  draft action Discard;
+  draft action Resume;
+  draft action Activate optimized;
+  draft determine action Prepare { validation validarPrecio; validation validarStock; }
+
+   mapping for zabg_materiald
+  {
+    MaterialId = material_id;
+    Nombre     = nombre;
+    Categoria  = categoria;
+    Marca      = marca;
+    Talla      = talla;
+    Precio     = precio;
+    Moneda     = moneda;
+    Stock      = stock;
+    FechaAlta  = fecha_alta;
+    Imagen = imagen;
+    ImagenMime = imagen_type;
+    ImagenNombre = imagen_nombre;
+    CreatedBy  = created_by;
+    CreatedAt  = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+
+}
