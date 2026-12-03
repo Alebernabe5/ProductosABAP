@@ -6,7 +6,9 @@
 "ZABG_CLIENTES"
 ],
 "ASSOCIATED":
-[],
+[
+"ZI_ABG_VENTA"
+],
 "BASE":
 [],
 "ANNO_REF":

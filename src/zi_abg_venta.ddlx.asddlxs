@@ -1,9 +1,9 @@
 @Metadata.layer: #CUSTOMER
 @UI.headerInfo: { typeName: 'Venta',
                   typeNamePlural: 'Ventas',
-                  title:       { value: 'ventaId' },
-                  description: { value: 'nombreCliente' } }
-@UI.presentationVariant: [{ sortOrder: [{ by: 'fechaVenta', direction: #DESC }],
+                  title:       { value: 'VentaId' },
+                  description: { value: 'NombreCliente' } }
+@UI.presentationVariant: [{ sortOrder: [{ by: 'FechaVenta', direction: #DESC }],
                             visualizations: [{ type: #AS_LINEITEM }] }]
 
 annotate entity ZI_ABG_VENTA with
@@ -20,50 +20,50 @@ annotate entity ZI_ABG_VENTA with
 
   //    Ocultar materialId
   @UI.hidden: true
-  materialId;
+  MaterialId;
 
   @EndUserText.label: 'Nº venta'
   @UI.lineItem: [{ position: 10 }]
   @UI.fieldGroup: [{ qualifier: 'Venta', position: 10 }]
-  ventaId;
+  VentaId;
 
   @EndUserText.label: 'Fecha'
   @UI.lineItem: [{ position: 20 }]
   @UI.fieldGroup: [{ qualifier: 'Venta', position: 20 }]
-  fechaVenta;
+  FechaVenta;
 
   @UI.hidden: true
-  clienteId;
+  ClienteId;
 
   @EndUserText.label: 'Cliente'
   @UI.lineItem: [{ position: 30 }]
   @UI.fieldGroup: [{ qualifier: 'Cliente', position: 10 }]
-  nombreCliente;
+  NombreCliente;
 
   @EndUserText.label: 'Ciudad'
   @UI.lineItem: [{ position: 40 }]
   @UI.fieldGroup: [{ qualifier: 'Cliente', position: 20 }]
-  ciudadCliente;
+  CiudadCliente;
 
   @EndUserText.label: 'Email'
   @UI.fieldGroup: [{ qualifier: 'Cliente', position: 30 }]
-  emailCliente;
+  EmailCliente;
 
   @EndUserText.label: 'Nivel'
   @UI.fieldGroup: [{ qualifier: 'Cliente', position: 40 }]
-  nivelCliente;
+  NivelCliente;
 
   @EndUserText.label: 'Material'
   @UI.fieldGroup: [{ qualifier: 'Material', position: 10 }]
-  nombreMaterial;
+  NombreMaterial;
 
   @EndUserText.label: 'Cantidad'
   @UI.lineItem: [{ position: 50 }]
   @UI.fieldGroup: [{ qualifier: 'Venta', position: 30 }]
-  cantidad;
+  Cantidad;
 
   @EndUserText.label: 'Importe'
   @UI.lineItem: [{ position: 60 }]
   @UI.fieldGroup: [{ qualifier: 'Venta', position: 40 }]
-  importe;
+  Importe;
 }
