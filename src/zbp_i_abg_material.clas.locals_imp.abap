@@ -15,6 +15,10 @@
         keys FOR Material~setFechaAlta.
      METHODS setMoneda FOR DETERMINE ON MODIFY
         keys FOR Material~setMoneda.
+     METHODS calcularCriticidad FOR DETERMINE ON MODIFY
+        keys FOR Material~calcularCriticidad.
+     METHODS reponerStock FOR MODIFY
+        keys FOR ACTION Material~reponerStock RESULT result.
 
  ENDCLASS.
 
@@ -38,6 +42,9 @@
      IF requested_authorizations-%action-Edit = if_abap_behv=>mk-on.
        result-%action-Edit = if_abap_behv=>auth-allowed.
      ENDIF.
+     IF requested_authorizations-%action-reponerStock = if_abap_behv=>mk-on.
+      result-%action-reponerStock = if_abap_behv=>auth-allowed.
+    ENDIF.
    ENDMETHOD.
 
    METHOD validarPrecio.
@@ -153,6 +160,63 @@
      					( %tky      = ls_material-%tky
      					  Moneda = 'EUR' ) )
      REPORTED DATA(lt_reported).
+
+   ENDMETHOD.
+
+   METHOD calcularCriticidad.
+
+
+   ENDMETHOD.
+
+   METHOD reponerStock.
+
+*        LEo el stock de los materiales
+     READ ENTITIES OF zi_abg_material IN LOCAL MODE
+          ENTITY Material
+          FIELDS ( Stock )
+          WITH CORRESPONDING #( keys )
+          RESULT DATA(lt_materiales).
+
+     DATA lt_cambios TYPE TABLE FOR UPDATE zi_abg_material.
+
+*     Recorro el material, compruebo unidades y calculo el stock
+     LOOP AT lt_materiales INTO DATA(ls_material).
+
+       DATA(lv_unidades) = keys[ KEY id %tky = ls_material-%tky ]-%param-Unidades.
+
+       IF lv_unidades <= 0.
+         APPEND VALUE #( %tky = ls_material-%tky ) TO failed-material.
+         				
+         		  APPEND VALUE #( %tky           = ls_material-%tky
+         						  %msg           = new_message_with_text(
+         											 severity = if_abap_behv_message=>severity-error
+         											 text     = 'El número de unidades a reponer debe ser mayor que 0' ) )
+         						
+         				 TO reported-material.
+         				 CONTINUE.
+       		ENDIF.
+       				
+       		
+       		  APPEND VALUE #( %tky      = ls_material-%tky
+       						  Stock     = ls_material-Stock + lv_unidades ) TO lt_cambios.
+     		ENDLOOP.
+
+*     Modifico el stock
+     MODIFY ENTITIES OF zi_abg_material IN LOCAL MODE
+           ENTITY Material
+             UPDATE FIELDS ( Stock )
+             WITH lt_cambios.
+
+*    Devuelvo los materiales actualizados
+        READ ENTITIES OF zi_abg_material IN LOCAL MODE
+			 ENTITY Material
+			 ALL FIELDS
+			 WITH CORRESPONDING #( keys )
+		   RESULT DATA(lt_actualizados).
+		
+		result = VALUE #( FOR ls_act IN lt_actualizados
+                      ( %tky   = ls_act-%tky
+                        %param = ls_act ) ).
 
    ENDMETHOD.
 

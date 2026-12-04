@@ -1,6 +1,7 @@
 projection;
 strict ( 2 );
 use draft;
+use side effects;
 
 define behavior for ZC_ABG_MATERIAL alias Material
 use etag
@@ -14,4 +15,5 @@ use etag
   use action Discard;
   use action Resume;
   use action Prepare;
+  use action reponerStock;
 }

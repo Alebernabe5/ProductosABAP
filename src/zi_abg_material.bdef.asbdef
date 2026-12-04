@@ -14,19 +14,29 @@ authorization master ( global )
   delete;
 
   field ( mandatory : create, readonly : update) MaterialId;
-  field ( readonly ) StockCriticality, CategoriaDescripcion, UmbralStock, CreatedBy, CreatedAt,  LocalLastChangedBy, LocalLastChangedAt;
+  field ( readonly ) StockCriticality, CategoriaDescripcion, UmbralStock,
+                     NumeroVentas, UnidadesVendidas, TotalVendido, MonedaVentas,
+                     CreatedBy, CreatedAt,  LocalLastChangedBy, LocalLastChangedAt;
   field ( mandatory) Nombre, Categoria, Precio, Moneda;
 
   validation validarPrecio on save { create; field Precio; }
   validation validarStock on save { create; field Stock; }
   determination setFechaAlta on modify { create; }
   determination setMoneda on modify { create; }
+  determination calcularCriticidad on modify {field Stock, Categoria; }
+  action reponerStock parameter ZA_ABG_REPONER_STOCK result [1] $self;
 
   draft action Edit;
   draft action Discard;
   draft action Resume;
   draft action Activate optimized;
   draft determine action Prepare { validation validarPrecio; validation validarStock; }
+
+  side effects {
+    field Stock     affects field StockCriticality;
+    field Categoria affects field StockCriticality, field UmbralStock, field CategoriaDescripcion;
+    action reponerStock affects field Stock, field StockCriticality;
+  }
 
    mapping for zabg_materiald
   {

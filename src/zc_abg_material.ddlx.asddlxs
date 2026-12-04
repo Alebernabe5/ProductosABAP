@@ -19,9 +19,10 @@ annotate entity ZC_ABG_MATERIAL with
            targetElement: '_Ventas',   label: 'Ventas',  position: 30 }
        ]
 
- 
+
   @EndUserText.label: 'Id Material'
-  @UI.lineItem:       [{ position: 10 }]
+  @UI.lineItem:       [{ position: 10 },{ type: #FOR_ACTION, dataAction: 'reponerStock', label: 'Reponer stock' }]
+  @UI.identification: [{ type: #FOR_ACTION, dataAction: 'reponerStock', label: 'Reponer stock' }]
   @UI.selectionField: [{ position: 10 }]
   @UI.fieldGroup: [{ qualifier: 'General', position: 10 }]
   MaterialId;
@@ -38,8 +39,8 @@ annotate entity ZC_ABG_MATERIAL with
   @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_ABG_CATEGORIA_VH', element: 'Categoria' },
                                      label: 'Ayuda de búsqueda categorías' }]
   Categoria;
-  
-    @EndUserText.label: 'Descripción categoría'
+
+  @EndUserText.label: 'Descripción categoría'
   @UI.fieldGroup:     [{ qualifier: 'General', position: 35 }]
   CategoriaDescripcion;
 
@@ -52,8 +53,8 @@ annotate entity ZC_ABG_MATERIAL with
   @UI.lineItem:       [{ position: 40 }]
   @UI.selectionField: [{ position: 30 }]
   @UI.fieldGroup:     [{ qualifier: 'General', position: 40 }]
-   @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_ABG_MARCA_VH', element: 'Marca' },
-                                     label: 'Ayuda de búsqueda marcas' }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_ABG_MARCA_VH', element: 'Marca' },
+                                    label: 'Ayuda de búsqueda marcas' }]
   Marca;
 
   @EndUserText.label: 'Talla'
@@ -74,27 +75,45 @@ annotate entity ZC_ABG_MATERIAL with
   @UI.selectionField: [{ position: 40 }]
   @UI.fieldGroup:     [{ qualifier: 'Stock', position: 20, criticality: 'StockCriticality' }]
   Stock;
-  
-   @EndUserText.label: 'Fecha de alta'
+
+  @EndUserText.label: 'Fecha de alta'
   @UI.lineItem:       [{ position: 80 }]
   @UI.selectionField: [{ position: 50 }]
   @UI.fieldGroup:     [{ qualifier: 'Stock', position: 30 }]
   FechaAlta;
 
-    @EndUserText.label: 'Foto'
+  @EndUserText.label: 'Nº ventas'
+  @UI.fieldGroup:     [{ qualifier: 'Stock', position: 40 }]
+  NumeroVentas;
+
+  @EndUserText.label: 'Uds. vendidas'
+  @UI.lineItem:       [{ position: 85 }]
+  @UI.fieldGroup:     [{ qualifier: 'Stock', position: 50 }]
+  UnidadesVendidas;
+
+  @EndUserText.label: 'Total vendido'
+  @UI.lineItem:       [{ position: 90 }]
+  @UI.fieldGroup:     [{ qualifier: 'Stock', position: 60 }]
+  TotalVendido;
+
+
+  @EndUserText.label: 'Foto'
   @UI.lineItem:       [{ position: 5 }]
   ImagenUrl;
-  
+
   @EndUserText.label: 'Foto del producto'
   @UI.fieldGroup:     [{ qualifier: 'General', position: 70 }]
   Imagen;
-                                                                
-  @UI.hidden: true                                                        
-  ImagenMime;  
-                                                             
-  @UI.hidden: true                                                       
-  ImagenNombre; 
-  
+
+  @UI.hidden: true
+  MonedaVentas;
+
+  @UI.hidden: true
+  ImagenMime;
+
+  @UI.hidden: true
+  ImagenNombre;
+
 
   @UI.hidden: true
   StockCriticality;

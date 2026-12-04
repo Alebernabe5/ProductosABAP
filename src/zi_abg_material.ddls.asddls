@@ -5,9 +5,11 @@
 define root view entity ZI_ABG_MATERIAL
   as select from zabg_materiald
 
-  association [0..1] to ZI_ABG_CATEGORIA as _Categoria on $projection.Categoria = _Categoria.categoria
+  association [0..1] to ZI_ABG_CATEGORIA as _Categoria on $projection.Categoria = _Categoria.Categoria
 
-  association [0..*] to ZI_ABG_VENTA     as _Ventas    on $projection.MaterialId = _Ventas.materialId
+  association [0..*] to ZI_ABG_VENTA     as _Ventas    on $projection.MaterialId = _Ventas.MaterialId
+  
+  association [0..1] to ZI_ABG_VENTAS_RESUMEN as _Resumen on $projection.MaterialId = _Resumen.MaterialId
 {
   key material_id             as MaterialId,
 
@@ -41,8 +43,15 @@ define root view entity ZI_ABG_MATERIAL
       @Semantics.systemDateTime.lastChangedAt: true
       last_changed_at         as LastChangedAt,
 
-      _Categoria.descripcion  as CategoriaDescripcion,
+      _Categoria.Descripcion  as CategoriaDescripcion,
       _Categoria.Umbral_Stock as UmbralStock,
+      
+//      Resumen de ventas
+	  coalesce(_Resumen.NumeroVentas, 0) as NumeroVentas,
+	  coalesce(_Resumen.UnidadesVendidas, 0) as UnidadesVendidas,
+	  @Semantics.amount.currencyCode: 'MonedaVentas'
+	  _Resumen.TotalVendido as TotalVendido,
+	  _Resumen.Moneda as MonedaVentas,
 
 
       case
@@ -54,6 +63,7 @@ define root view entity ZI_ABG_MATERIAL
 
 //        Asociaciones
       _Categoria,
-      _Ventas
+      _Ventas,
+      _Resumen 
 
 }
